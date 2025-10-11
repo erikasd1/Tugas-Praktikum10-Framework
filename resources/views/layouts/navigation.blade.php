@@ -15,6 +15,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    <!-- Product -->
+                    <x-nav-link :href="route('product-index')" :active="request()->routeIs('product-index')">
+                        {{ __('Product') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -64,7 +69,7 @@
         </div>
     </div>
 
-    <!-- Data master Dropdown -->
+    <!-- Data master Dropdown
     <div class="hidden sm:flex sm:items-center sm:ms-6">
 
         Form model dan penyimpanan data
@@ -84,18 +89,23 @@
             </x-slot>
             <x-slot name="content">
                 <x-dropdown-link
-                    :href="route('product-create')">
+                    :href="route('product-index')">
                     Product Master
                 </x-dropdown-link>
             </x-slot>
         </x-dropdown>
-    </div>
+    </div> -->
 
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+
+            <!-- Product responsive -->
+            <x-responsive-nav-link :href="route('product-index')" :active="request()->routeIs('product-index')">
+                {{ __('Product') }}
             </x-responsive-nav-link>
         </div>
 
