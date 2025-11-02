@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\ProductsExport;
+use Spatie\Browsershot\Browsershot;
 
 class ProductController extends Controller
 {
@@ -140,5 +143,45 @@ class ProductController extends Controller
             return redirect()->back()->with('success', 'Product berhasil dihapus');
         }
         return redirect()->back()->with('error', 'Product tidak ditemukan');
+    }
+
+    public function exportExcel(){
+        return Excel::download(new ProductsExport, 'product.xlsx');
+    }
+
+    public function exportPdf()
+    {
+        $periode_mulai = Product::min('created_at');
+        $periode_selesai = Product::max('created_at');
+        $products = Product::all();
+
+        $html = view('exports.products-pdf', compact('products', 'periode_mulai', 'periode_selesai'))->render();
+
+        $path = storage_path('app/public/products.pdf');
+
+        Browsershot::html($html)
+            ->setOption('landscape', true)
+            ->margins(10, 10, 10, 10)
+            ->format('A4')
+            ->savePdf($path);
+
+        return response()->download($path);
+    }
+
+    public function exportJpg()
+    {
+        $periode_mulai = Product::min('created_at');
+        $periode_selesai = Product::max('created_at');
+        $products = Product::all();
+
+        $html = view('exports.products-pdf', compact('products', 'periode_mulai', 'periode_selesai'))->render();
+        $path = storage_path('app/public/products.jpg');
+
+        Browsershot::html($html)
+            ->windowSize(1600, 900)
+            ->setOption('landscape', true)
+            ->save($path);
+
+        return response()->download($path);
     }
 }

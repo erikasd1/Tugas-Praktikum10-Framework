@@ -28,6 +28,9 @@ Route::get('/product/{id}/edit', [ProductController::class, 'edit'])->name('prod
 Route::put('/product/{id}', [ProductController::class, 'update'])->name('product-update');
 Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product-delete');
 Route::get('/product/{id}', [ProductController::class, 'show'])->name('product-detail');
+Route::get('/product/export/excel', [ProductController::class, 'exportExcel'])->name('product-export-excel');
+Route::get('/product/export/pdf', [ProductController::class, 'exportPdf'])->name('product-export-pdf');
+Route::get('/product/export/jpg', [ProductController::class, 'exportJpg'])->name('product-export-jpg');
 
 // Route::get('/product', [ProductController::class, 'index']);
 
